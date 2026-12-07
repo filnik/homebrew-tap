@@ -1,6 +1,6 @@
 cask "fan-monitor" do
-  version "0.1.4"
-  sha256 "df7b53a98f7ac607555d7b908fefb9ce7718443ca9bb8330d8a0bd4508084137"
+  version "0.1.5"
+  sha256 "adc48e0b6be14ca3c7bfbb97d1c77338021cfaae05de18da3c7ce8d491741591"
 
   url "https://github.com/filnik/mac-fans/releases/download/v#{version}/Fan-Monitor-#{version}.dmg"
   name "Fan Monitor"
