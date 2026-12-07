@@ -1,0 +1,36 @@
+# Checks the cask on every push and pull request: Homebrew's style and strict online audit, and livecheck against
+# Fan Monitor's Sparkle feed. It never installs the cask: its uninstall stops a fan service.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cask:
+    name: brew style, audit, livecheck
+    runs-on: macos-26
+    timeout-minutes: 15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_ANALYTICS: 1
+    steps:
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@b5774e604ae5b43db5b6eb59a831cb604f1ce660 # 2026.12.07.1
+      - name: Trust this tap
+        run: brew trust --tap filnik/tap
+      - name: brew style
+        run: brew style --cask filnik/tap/fan-monitor
+      - name: brew audit
+        run: brew audit --cask --strict --online filnik/tap/fan-monitor
+      - name: brew livecheck
+        run: brew livecheck --cask filnik/tap/fan-monitor

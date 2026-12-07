@@ -13,3 +13,6 @@ first, then:
 brew uninstall --cask fan-monitor          # the app
 brew uninstall --zap --cask fan-monitor    # the app, its settings, history and logs
 ```
+
+GitHub Actions runs `brew style`, `brew audit --cask --strict --online` and `brew livecheck` on the cask for every
+push and pull request. It never installs it.
