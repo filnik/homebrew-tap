@@ -1,5 +1,5 @@
-# Checks the cask on every push and pull request: Homebrew's style and strict online audit, and livecheck against
-# Fan Monitor's Sparkle feed. It never installs the cask: its uninstall stops a fan service.
+# Checks the cask and the formula on every push and pull request: Homebrew's style and strict online audit, and
+# livecheck. It never installs the cask: its uninstall stops a fan service.
 name: CI
 
 on:
@@ -29,8 +29,12 @@ jobs:
       - name: Trust this tap
         run: brew trust --tap filnik/tap
       - name: brew style
-        run: brew style --cask filnik/tap/fan-monitor
+        run: brew style filnik/tap
       - name: brew audit
-        run: brew audit --cask --strict --online filnik/tap/fan-monitor
+        run: |
+          brew audit --cask --strict --online filnik/tap/fan-monitor
+          brew audit --formula --strict --online filnik/tap/iterm-claude-sidebar
       - name: brew livecheck
-        run: brew livecheck --cask filnik/tap/fan-monitor
+        run: |
+          brew livecheck --cask filnik/tap/fan-monitor
+          brew livecheck --formula filnik/tap/iterm-claude-sidebar
