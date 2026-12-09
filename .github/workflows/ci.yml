@@ -1,5 +1,5 @@
-# Checks the cask and the formula on every push and pull request: Homebrew's style and strict online audit, and
-# livecheck. It never installs the cask: its uninstall stops a fan service.
+# Checks the casks on every push and pull request: Homebrew's style and strict online audit, and livecheck. It installs
+# iterm-claude-sidebar to check its AutoLaunch link, never fan-monitor: its uninstall stops a fan service.
 name: CI
 
 on:
@@ -33,8 +33,16 @@ jobs:
       - name: brew audit
         run: |
           brew audit --cask --strict --online filnik/tap/fan-monitor
-          brew audit --formula --strict --online filnik/tap/iterm-claude-sidebar
+          brew audit --cask --strict --online filnik/tap/iterm-claude-sidebar
       - name: brew livecheck
         run: |
           brew livecheck --cask filnik/tap/fan-monitor
-          brew livecheck --formula filnik/tap/iterm-claude-sidebar
+          brew livecheck --cask filnik/tap/iterm-claude-sidebar
+      - name: Install and uninstall iterm-claude-sidebar
+        run: |
+          link="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch/claude_panel.py"
+          brew install --cask filnik/tap/iterm-claude-sidebar
+          test -f "$link"
+          readlink "$link" | grep -q /Caskroom/iterm-claude-sidebar/
+          brew uninstall --cask iterm-claude-sidebar
+          test ! -L "$link"
