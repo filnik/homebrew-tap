@@ -1,6 +1,6 @@
 cask "iterm-claude-sidebar" do
-  version "0.1.0"
-  sha256 "dec335865cbced6a4d66514685d4376ce3735c19bc8b7b6243d9e7f863f51c08"
+  version "0.2.0"
+  sha256 "281628f1f679d78212e3de36aa6583ad9795b41a28b086128185ad831df4d81d"
 
   url "https://github.com/filnik/iterm-claude-sidebar/archive/refs/tags/v#{version}.tar.gz"
   name "iterm-claude-sidebar"
@@ -30,12 +30,16 @@ cask "iterm-claude-sidebar" do
           ln -s "$1" "$link" || exit 1
           if [ "$(defaults read com.googlecode.iterm2 EnableAPIServer 2>/dev/null)" != 1 ]; then
             echo "Turn on the Python API in iTerm2: Settings › General › Magic › Enable Python API."
-            echo "Then start the panel from Scripts › AutoLaunch › claude_panel.py."
+            echo "Then start the panel from Scripts › AutoLaunch › claude_panel.py, or quit and reopen iTerm2."
             exit 0
           fi
-          pgrep -aqx iTerm2 || exit 0
+          if ! pgrep -aqx iTerm2; then
+            echo "iTerm2 starts the panel at its next launch. Find it in View › Toolbelt, not in Settings."
+            exit 0
+          fi
           pkill -f '/Scripts/AutoLaunch/claude_panel\.py$'
-          echo "Start the panel in iTerm2 from Scripts › AutoLaunch › claude_panel.py."
+          echo "Start the panel in iTerm2 from Scripts › AutoLaunch › claude_panel.py, or quit and reopen iTerm2."
+          echo "Its first start opens the Toolbelt; later, find it in View › Toolbelt (⇧⌘B), not in Settings."
         SH
         print_stdout:   true,
         writable_paths: ["Library/Application Support/iTerm2/Scripts/AutoLaunch"],
