@@ -18,7 +18,9 @@ concurrency:
 jobs:
   cask:
     name: brew style, audit, livecheck
-    runs-on: macos-26
+    # macos-15, not macos-26: GitHub has far more of them. In Dec 2026 a macos-26 job waited 15 minutes and was
+    # cancelled with no Mac found. The casks need at most Sonoma on Apple Silicon, which macos-15 is above.
+    runs-on: macos-15
     timeout-minutes: 15
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
