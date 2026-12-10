@@ -27,9 +27,10 @@ brew install --cask filnik/tap/iterm-claude-sidebar
 ```
 
 The cask links the panel into iTerm2's AutoLaunch folder, so it starts with iTerm2. The first time, start it from
-**Scripts › AutoLaunch › claude_panel.py** and open **View › Toolbelt › Show Toolbelt**; do the same after
-`brew upgrade`, which stops the old panel. If a `claude_panel.py` that is not from the cask is already in AutoLaunch,
-the cask leaves it alone. Details in its [README](https://github.com/filnik/iterm-claude-sidebar#install).
+**Scripts › AutoLaunch › claude_panel.py**: it opens the Toolbelt with the panel. The panel can update itself, and
+after a `brew upgrade` made by hand it starts again with the new version (from 0.3.1; an older panel only stops).
+If a `claude_panel.py` that is not from the cask is already in AutoLaunch, the cask leaves it alone. Details in its
+[README](https://github.com/filnik/iterm-claude-sidebar#install).
 
 ## CI
 

@@ -39,8 +39,15 @@ cask "iterm-claude-sidebar" do
             echo "iTerm2 starts the panel at its next launch. Find it in View › Toolbelt, not in Settings."
             exit 0
           fi
+          panel='/Scripts/AutoLaunch/claude_panel\.py$'
+          # In the panel's own update brew runs under the panel, which pgrep and pkill skip as an ancestor unless -a:
+          # the update starts the version just linked by itself.
+          if ! pgrep -qf "$panel" && pgrep -aqf "$panel"; then
+            echo "The panel's update starts it again with this version."
+            exit 0
+          fi
           # A running panel starts the version just linked when it gets SIGUSR1; one older than 0.3.1 stops.
-          if pkill -USR1 -f '/Scripts/AutoLaunch/claude_panel\.py$'; then
+          if pkill -USR1 -f "$panel"; then
             echo "The panel starts again with this version. If the Claude panel stays empty, start it from"
             echo "Scripts › AutoLaunch › claude_panel.py: a panel older than 0.3.1 only stops."
             exit 0
