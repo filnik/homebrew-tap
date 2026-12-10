@@ -1,6 +1,6 @@
 cask "iterm-claude-sidebar" do
-  version "0.2.0"
-  sha256 "281628f1f679d78212e3de36aa6583ad9795b41a28b086128185ad831df4d81d"
+  version "0.3.0"
+  sha256 "214764aa8add94620400bf5cc842d1b5f64d2bf2c538804d6357b601ecc6b990"
 
   url "https://github.com/filnik/iterm-claude-sidebar/archive/refs/tags/v#{version}.tar.gz"
   name "iterm-claude-sidebar"
@@ -16,6 +16,8 @@ cask "iterm-claude-sidebar" do
 
   # Links the launcher unless another file is there; Homebrew's sandbox blocks Apple Events, so the user starts it.
   postflight_steps do
+    # iTerm2's own folder first: it may not exist yet, and the sandbox lets each step create one missing level
+    mkdir_p "Library/Application Support/iTerm2", base: :home
     mkdir_p "Library/Application Support/iTerm2/Scripts/AutoLaunch", base: :home
     run "/bin/sh",
         args:           ["-c", <<~'SH', "sh", "{{staged_path}}/iterm-claude-sidebar-{{version}}/claude_panel.py"],
