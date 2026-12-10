@@ -45,6 +45,6 @@ jobs:
           link="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch/claude_panel.py"
           brew install --cask filnik/tap/iterm-claude-sidebar
           test -f "$link"
-          readlink "$link" | grep -q /Caskroom/iterm-claude-sidebar/
+          [[ "$(readlink "$link")" == */Caskroom/iterm-claude-sidebar/* ]]
           brew uninstall --cask iterm-claude-sidebar
           test ! -L "$link"
