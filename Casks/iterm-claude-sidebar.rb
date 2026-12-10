@@ -1,6 +1,6 @@
 cask "iterm-claude-sidebar" do
-  version "0.3.2"
-  sha256 "dd8379798a7008d8a6e45419b842e77f85d20e62421a597fbe310328396962f3"
+  version "0.4.0"
+  sha256 "daf812bfef15f36a28aef2a526a44f85d76046a34b456b5e2ab81559e32ab185"
 
   url "https://github.com/filnik/iterm-claude-sidebar/archive/refs/tags/v#{version}.tar.gz"
   name "iterm-claude-sidebar"
@@ -9,7 +9,7 @@ cask "iterm-claude-sidebar" do
 
   livecheck do
     url :url
-    strategy :github_latest
+    strategy :git
   end
 
   stage_only true
