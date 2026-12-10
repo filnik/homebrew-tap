@@ -1,6 +1,6 @@
 cask "iterm-claude-sidebar" do
-  version "0.3.0"
-  sha256 "214764aa8add94620400bf5cc842d1b5f64d2bf2c538804d6357b601ecc6b990"
+  version "0.3.1"
+  sha256 "c34d1e5fda6e1e8230971445347ae401265d7c8e37f157dc1827a9331a9a9d31"
 
   url "https://github.com/filnik/iterm-claude-sidebar/archive/refs/tags/v#{version}.tar.gz"
   name "iterm-claude-sidebar"
@@ -39,7 +39,12 @@ cask "iterm-claude-sidebar" do
             echo "iTerm2 starts the panel at its next launch. Find it in View › Toolbelt, not in Settings."
             exit 0
           fi
-          pkill -f '/Scripts/AutoLaunch/claude_panel\.py$'
+          # A running panel starts the version just linked when it gets SIGUSR1; one older than 0.3.1 stops.
+          if pkill -USR1 -f '/Scripts/AutoLaunch/claude_panel\.py$'; then
+            echo "The panel starts again with this version. If the Claude panel stays empty, start it from"
+            echo "Scripts › AutoLaunch › claude_panel.py: a panel older than 0.3.1 only stops."
+            exit 0
+          fi
           echo "Start the panel in iTerm2 from Scripts › AutoLaunch › claude_panel.py, or quit and reopen iTerm2."
           echo "Its first start opens the Toolbelt; later, find it in View › Toolbelt (⇧⌘B), not in Settings."
         SH
