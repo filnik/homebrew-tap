@@ -1,6 +1,6 @@
 cask "iterm-claude-sidebar" do
-  version "0.3.1"
-  sha256 "c34d1e5fda6e1e8230971445347ae401265d7c8e37f157dc1827a9331a9a9d31"
+  version "0.3.2"
+  sha256 "dd8379798a7008d8a6e45419b842e77f85d20e62421a597fbe310328396962f3"
 
   url "https://github.com/filnik/iterm-claude-sidebar/archive/refs/tags/v#{version}.tar.gz"
   name "iterm-claude-sidebar"
