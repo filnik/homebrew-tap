@@ -1,5 +1,5 @@
-# Checks the casks on every push and pull request: Homebrew's style and strict online audit, and livecheck. It installs
-# iterm-claude-sidebar to check its AutoLaunch link, never fan-monitor: its uninstall stops a fan service.
+# Checks every cask on push and pull request with Homebrew style, strict online audit and livecheck.
+# CI installs only iterm-claude-sidebar to check its AutoLaunch link. Uninstalling fan-monitor stops a fan service.
 name: CI
 
 on:
@@ -19,7 +19,7 @@ jobs:
   cask:
     name: brew style, audit, livecheck
     # macos-15, not macos-26: GitHub has far more of them. In Dec 2026 a macos-26 job waited 15 minutes and was
-    # cancelled with no Mac found. The casks need at most Sonoma on Apple Silicon, which macos-15 is above.
+    # cancelled with no Mac found. The arm64 macos-15 runner meets Meet Recorder's Sequoia requirement.
     runs-on: macos-15
     timeout-minutes: 15
     env:
@@ -36,10 +36,12 @@ jobs:
         run: |
           brew audit --cask --strict --online filnik/tap/fan-monitor
           brew audit --cask --strict --online filnik/tap/iterm-claude-sidebar
+          brew audit --cask --strict --online filnik/tap/meet-recorder
       - name: brew livecheck
         run: |
           brew livecheck --cask filnik/tap/fan-monitor
           brew livecheck --cask filnik/tap/iterm-claude-sidebar
+          brew livecheck --cask filnik/tap/meet-recorder
       - name: Install and uninstall iterm-claude-sidebar
         run: |
           link="$HOME/Library/Application Support/iTerm2/Scripts/AutoLaunch/claude_panel.py"
