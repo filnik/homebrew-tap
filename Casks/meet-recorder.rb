@@ -1,6 +1,6 @@
 cask "meet-recorder" do
-  version "0.1.0"
-  sha256 "09431a262cf13d41f4ea0ea8822439113c08891a146ad33bce3b71f9656b8c43"
+  version "0.1.1"
+  sha256 "be553470faf05f1b1b9de6b2937780ceacfa6aa134b31694aa61a90c0d840482"
 
   url "https://github.com/filnik/meet-recorder/releases/download/v#{version}/Meet-Recorder-#{version}.dmg"
   name "Meet Recorder"
